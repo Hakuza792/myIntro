@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>intro</h1>
+        <p id="name"></p>
+        <p id="nickname"></p>
+        <p id="test1"></p>
+        <p id="test2"></p>
+        <script>
+            fetch("http://localhost:5000/?name=Bhatarapol%20Mukdaprawat&nickname=Prompt")
+            .then(res => {
+                const response = res.json()
+                console.log("response: ", response)
+                return response
+            })
+            .then(data => {
+                console.log("Data: ", data)
+                const text = document.getElementById("name")
+                const text2 = document.getElementById("nickname")
+                console.log(text)
+                text.innerText = data.name
+                console.log(text2)
+                text2.innerText = data.nickname
+            })
+
+            fetch('https://dummyjson.com/products')
+            .then(res => {
+                const response = res.json()
+                console.log("response: ", response)
+                return response
+            })
+            .then(data => {
+                console.log("Data: ", data)
+                const text3 = document.getElementById("test1")
+                const text4 = document.getElementById("test2")
+                console.log(text3)
+                text3.innerText = data.products[0].description
+                console.log(text4)
+                text4.innerText = data.products[0].category
+            })
+        </script>
+</body>
+</html>
